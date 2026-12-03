@@ -1221,7 +1221,7 @@ body.splash-active {
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, #ff6b2b, #ffb703, #06d6a0);
-  transition: width 2.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: width 5.8s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1240,7 +1240,7 @@ body.splash-active {
     transition-duration: 0.2s;
   }
   .welcome-loader-bar {
-    transition-duration: 1.4s;
+    transition-duration: 5.8s;
   }
 }
 

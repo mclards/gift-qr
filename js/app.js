@@ -587,9 +587,7 @@
       return;
     }
 
-    const reducedMotion =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const displayMs = reducedMotion ? 1600 : 2950;
+    const displayMs = 6000;
     let started = false;
     let dismissed = false;
 
