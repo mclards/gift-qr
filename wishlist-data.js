@@ -12,7 +12,7 @@
 
 window.WISHLIST_CONFIG = {
   // Your name or nickname shown on the page & QR card
-  ownerName: "Clariden",
+  ownerName: "Engr. Den",
 
   // Main page title
   eventTitle: "Exchange Gift Wishlist",

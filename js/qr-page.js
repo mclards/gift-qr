@@ -32,7 +32,7 @@
   const printCardBtn = document.getElementById("print-card-btn");
   const toastEl = document.getElementById("toast");
 
-  let activeTheme = "pink";
+  let activeTheme = "mint";
   let toastTimer = null;
 
   function showToast(msg) {

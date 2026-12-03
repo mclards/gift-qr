@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QR Code Card Generator — Exchange Gift Wishlist</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
   <div class="qr-topbar">
@@ -30,6 +30,7 @@
               class="form-input"
               id="gh-username"
               type="text"
+              value="mclards"
               placeholder="e.g. yourname"
               autocomplete="off"
             >
@@ -40,6 +41,7 @@
               class="form-input"
               id="gh-repo"
               type="text"
+              value="gift-qr"
               placeholder="e.g. gift-qr"
               autocomplete="off"
             >
@@ -82,7 +84,7 @@
         <div class="form-group">
           <span class="form-label">Card Theme</span>
           <div class="theme-swatches" id="theme-swatches" role="radiogroup" aria-label="Card theme">
-            <button type="button" class="swatch-btn is-active" data-theme="pink" aria-checked="true">
+            <button type="button" class="swatch-btn" data-theme="pink" aria-checked="false">
               <span class="swatch-dot swatch-dot--pink"></span>
               <span>Party Pink</span>
             </button>
@@ -94,7 +96,7 @@
               <span class="swatch-dot swatch-dot--sunset"></span>
               <span>Sunny Sunset</span>
             </button>
-            <button type="button" class="swatch-btn" data-theme="mint" aria-checked="false">
+            <button type="button" class="swatch-btn is-active" data-theme="mint" aria-checked="true">
               <span class="swatch-dot swatch-dot--mint"></span>
               <span>Mint Pop</span>
             </button>
@@ -116,9 +118,9 @@
 
       <!-- Right: Live Printable Card Preview -->
       <section class="qr-preview-wrap" aria-label="Live Printable Card Preview">
-        <div class="qr-gift-card qr-gift-card--pink" id="qr-gift-card">
+        <div class="qr-gift-card qr-gift-card--mint" id="qr-gift-card">
           <span class="qr-card-pill" id="preview-badge">🎁 Exchange Gift</span>
-          <h2 class="qr-card-headline" id="preview-headline">Your Name's Wishlist</h2>
+          <h2 class="qr-card-headline" id="preview-headline">Engr. Den's Wishlist</h2>
           <p class="qr-card-subtitle" id="preview-subtitle">
             Scan to see what I'd love for our exchange gift!
           </p>
@@ -135,8 +137,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="wishlist-data.js"></script>
-  <script src="js/qrcode.js"></script>
-  <script src="js/qr-page.js"></script>
+  <script src="wishlist-data.js?v=2"></script>
+  <script src="js/qrcode.js?v=2"></script>
+  <script src="js/qr-page.js?v=2"></script>
 </body>
 </html>
