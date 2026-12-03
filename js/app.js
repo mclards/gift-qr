@@ -577,6 +577,58 @@
   }
 
   // Initial render
+  function initWelcomeSplash() {
+    const welcomeSplash = document.getElementById("welcome-splash");
+    const splashImg = document.getElementById("welcome-splash-img");
+    const loaderBar = document.getElementById("welcome-loader-bar");
+
+    if (!welcomeSplash || !loaderBar) {
+      document.body.classList.remove("splash-active");
+      return;
+    }
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const displayMs = reducedMotion ? 1600 : 2950;
+    let started = false;
+    let dismissed = false;
+
+    function dismissSplash() {
+      if (dismissed) return;
+      dismissed = true;
+      welcomeSplash.classList.add("is-hidden");
+      document.body.classList.remove("splash-active");
+      setTimeout(function () {
+        welcomeSplash.hidden = true;
+      }, 500);
+    }
+
+    function startLoader() {
+      if (started) return;
+      started = true;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          loaderBar.style.width = "100%";
+        });
+      });
+      setTimeout(dismissSplash, displayMs);
+    }
+
+    if (splashImg && !splashImg.complete) {
+      splashImg.addEventListener("load", startLoader, { once: true });
+      splashImg.addEventListener("error", startLoader, { once: true });
+      setTimeout(startLoader, 1200);
+    } else {
+      startLoader();
+    }
+
+    // Allow tapping after 1s to dismiss early if desired
+    setTimeout(function () {
+      welcomeSplash.addEventListener("click", dismissSplash, { once: true });
+    }, 1000);
+  }
+
+  initWelcomeSplash();
   renderHeader();
   renderGrid();
   renderPickBar();

@@ -5,9 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Exchange Gift Wishlist</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="preload" as="image" href="image.png">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
-<body>
+<body class="splash-active">
+  <div class="welcome-splash" id="welcome-splash" role="status" aria-label="Loading wishlist">
+    <img class="welcome-splash-bg" src="image.png" alt="" aria-hidden="true">
+    <img class="welcome-splash-img" id="welcome-splash-img" src="image.png" alt="Ayaw ra kaulaw ug pili">
+    <div class="welcome-loader" aria-hidden="true">
+      <div class="welcome-loader-bar" id="welcome-loader-bar"></div>
+    </div>
+  </div>
+
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
   <header class="hero">
@@ -119,7 +128,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="wishlist-data.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="wishlist-data.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>
