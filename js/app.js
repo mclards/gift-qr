@@ -2,6 +2,8 @@
   "use strict";
 
   const STORAGE_KEY = "gift_qr_picks_v1";
+  const QR_UNLOCK_KEY = "gift_qr_qr_unlocked";
+  const EXPECTED_PIN_HASH = "ee00e886";
   const PRIORITY_LABELS = {
     top: "⭐ Top Pick",
     love: "💖 Would Love",
@@ -41,9 +43,64 @@
   const modalLink = document.getElementById("modal-link");
   const modalPickBtn = document.getElementById("modal-pick-btn");
 
+  const openQrLink = document.getElementById("open-qr-link");
+  const pinModal = document.getElementById("pin-modal");
+  const pinDialog = document.getElementById("pin-dialog");
+  const pinModalCloseBtn = document.getElementById("pin-modal-close");
+  const pinCancelBtn = document.getElementById("pin-cancel-btn");
+  const pinForm = document.getElementById("pin-form");
+  const pinInput = document.getElementById("pin-input");
+  const pinError = document.getElementById("pin-error");
+
   const toastEl = document.getElementById("toast");
   const confettiCanvas = document.getElementById("confetti-canvas");
   let toastTimer = null;
+
+  function hashPin(pin) {
+    const str = "gift-qr-pin::" + String(pin).trim();
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16).padStart(8, "0");
+  }
+
+  function isQrUnlocked() {
+    try {
+      return sessionStorage.getItem(QR_UNLOCK_KEY) === "1";
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function setQrUnlocked() {
+    try {
+      sessionStorage.setItem(QR_UNLOCK_KEY, "1");
+    } catch (_err) {
+      // Ignore storage errors
+    }
+  }
+
+  function openPinModal() {
+    pinInput.value = "";
+    pinError.textContent = "";
+    pinError.hidden = true;
+    pinModal.hidden = false;
+    pinModal.classList.add("is-open");
+    pinInput.focus();
+  }
+
+  function closePinModal() {
+    pinModal.classList.remove("is-open");
+    pinModal.hidden = true;
+  }
+
+  function triggerShake(el) {
+    el.classList.remove("is-shaking");
+    void el.offsetWidth;
+    el.classList.add("is-shaking");
+  }
 
   function loadPicks() {
     try {
@@ -480,10 +537,44 @@
     if (state.activeModalId) togglePick(state.activeModalId);
   });
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && !modalBackdrop.hidden) {
-      closeModal();
+    if (event.key === "Escape") {
+      if (!modalBackdrop.hidden) closeModal();
+      if (pinModal && !pinModal.hidden) closePinModal();
     }
   });
+
+  if (openQrLink) {
+    openQrLink.addEventListener("click", function (event) {
+      if (isQrUnlocked()) return;
+      event.preventDefault();
+      openPinModal();
+    });
+  }
+
+  if (pinModalCloseBtn) pinModalCloseBtn.addEventListener("click", closePinModal);
+  if (pinCancelBtn) pinCancelBtn.addEventListener("click", closePinModal);
+  if (pinModal) {
+    pinModal.addEventListener("click", function (event) {
+      if (event.target === pinModal) closePinModal();
+    });
+  }
+
+  if (pinForm) {
+    pinForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (hashPin(pinInput.value) === EXPECTED_PIN_HASH) {
+        setQrUnlocked();
+        closePinModal();
+        window.location.href = openQrLink ? openQrLink.getAttribute("href") || "qr.html" : "qr.html";
+      } else {
+        pinError.textContent = "Incorrect PIN. Please try again.";
+        pinError.hidden = false;
+        pinInput.value = "";
+        pinInput.focus();
+        triggerShake(pinDialog);
+      }
+    });
+  }
 
   // Initial render
   renderHeader();

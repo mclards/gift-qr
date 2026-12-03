@@ -5,17 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QR Code Card Generator — Exchange Gift Wishlist</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
   <div class="qr-topbar">
-    <div class="container">
+    <div class="container qr-topbar-inner">
       <a class="back-link" href="index.html">← Back to Wishlist</a>
+      <button type="button" class="back-link lock-btn" id="lock-qr-btn" hidden>🔒 Lock</button>
     </div>
   </div>
 
   <main class="container">
-    <div class="qr-workspace">
+    <section class="pin-lock-wrap" id="qr-lock-screen" aria-label="PIN Lock">
+      <div class="qr-panel pin-lock-card" id="qr-lock-card">
+        <div class="pin-badge">🔒 Owner Access</div>
+        <h1 class="qr-panel-title">Enter PIN to Unlock</h1>
+        <p class="qr-panel-sub">
+          Enter the owner PIN to access the QR Code Card Generator.
+        </p>
+        <form id="qr-pin-form" novalidate>
+          <label class="sr-only" for="qr-pin-input">PIN Code</label>
+          <input
+            class="form-input pin-input"
+            id="qr-pin-input"
+            type="password"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="••••"
+            autocomplete="off"
+            required
+          >
+          <p class="pin-error" id="qr-pin-error" role="alert" hidden></p>
+          <div class="pin-actions">
+            <button type="submit" class="btn btn-pick">Unlock QR Generator</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="qr-workspace" id="qr-workspace" hidden>
       <!-- Left: Controls -->
       <section class="qr-panel qr-controls-panel" aria-label="QR Code Card Settings">
         <h1 class="qr-panel-title">📱 QR Code Card Generator</h1>
@@ -137,8 +165,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="wishlist-data.js?v=2"></script>
-  <script src="js/qrcode.js?v=2"></script>
-  <script src="js/qr-page.js?v=2"></script>
+  <script src="wishlist-data.js?v=3"></script>
+  <script src="js/qrcode.js?v=3"></script>
+  <script src="js/qr-page.js?v=3"></script>
 </body>
 </html>

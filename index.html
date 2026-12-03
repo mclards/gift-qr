@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Exchange Gift Wishlist</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -46,7 +46,7 @@
     <div class="container">
       <p id="footer-text">Thank you for being part of the gift exchange! 🎉</p>
       <div class="footer-links">
-        <a class="footer-qr-link" href="qr.html">📱 Open QR Code Generator</a>
+        <a class="footer-qr-link" id="open-qr-link" href="qr.html">🔒 Open QR Code Generator</a>
       </div>
     </div>
   </footer>
@@ -87,9 +87,39 @@
     </div>
   </div>
 
+  <!-- PIN modal for QR Code Generator -->
+  <div class="modal-backdrop" id="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title" hidden>
+    <div class="modal-dialog pin-dialog" id="pin-dialog">
+      <button type="button" class="modal-close" id="pin-modal-close" aria-label="Close PIN prompt">&times;</button>
+      <div class="modal-body pin-modal-body">
+        <div class="pin-badge">🔒 Owner Access</div>
+        <h2 class="modal-title" id="pin-modal-title">Enter PIN</h2>
+        <p class="modal-desc">Enter the owner PIN to open the QR Code Generator.</p>
+        <form id="pin-form" novalidate>
+          <label class="sr-only" for="pin-input">PIN Code</label>
+          <input
+            class="form-input pin-input"
+            id="pin-input"
+            type="password"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="••••"
+            autocomplete="off"
+            required
+          >
+          <p class="pin-error" id="pin-error" role="alert" hidden></p>
+          <div class="modal-actions pin-actions">
+            <button type="button" class="btn btn-secondary" id="pin-cancel-btn">Cancel</button>
+            <button type="submit" class="btn btn-pick">Unlock</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="wishlist-data.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="wishlist-data.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>

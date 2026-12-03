@@ -1,6 +1,9 @@
 (function () {
   "use strict";
 
+  const QR_UNLOCK_KEY = "gift_qr_qr_unlocked";
+  const EXPECTED_PIN_HASH = "ee00e886";
+
   const THEMES = {
     pink: { start: "#FF4D79", mid: "#FF758F", end: "#7C3AED" },
     violet: { start: "#7C3AED", mid: "#4F46E5", end: "#3B82F6" },
@@ -30,10 +33,70 @@
   const downloadCardBtn = document.getElementById("download-card-btn");
   const downloadQrBtn = document.getElementById("download-qr-btn");
   const printCardBtn = document.getElementById("print-card-btn");
+  const lockQrBtn = document.getElementById("lock-qr-btn");
+  const qrLockScreen = document.getElementById("qr-lock-screen");
+  const qrLockCard = document.getElementById("qr-lock-card");
+  const qrWorkspace = document.getElementById("qr-workspace");
+  const qrPinForm = document.getElementById("qr-pin-form");
+  const qrPinInput = document.getElementById("qr-pin-input");
+  const qrPinError = document.getElementById("qr-pin-error");
   const toastEl = document.getElementById("toast");
 
   let activeTheme = "mint";
   let toastTimer = null;
+
+  function hashPin(pin) {
+    const str = "gift-qr-pin::" + String(pin).trim();
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16).padStart(8, "0");
+  }
+
+  function isQrUnlocked() {
+    try {
+      return sessionStorage.getItem(QR_UNLOCK_KEY) === "1";
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function setQrUnlocked(unlocked) {
+    try {
+      if (unlocked) {
+        sessionStorage.setItem(QR_UNLOCK_KEY, "1");
+      } else {
+        sessionStorage.removeItem(QR_UNLOCK_KEY);
+      }
+    } catch (_err) {
+      // Ignore storage errors
+    }
+  }
+
+  function showUnlockedState() {
+    qrLockScreen.hidden = true;
+    qrWorkspace.hidden = false;
+    lockQrBtn.hidden = false;
+    updatePreview();
+  }
+
+  function showLockedState() {
+    qrWorkspace.hidden = true;
+    lockQrBtn.hidden = true;
+    qrLockScreen.hidden = false;
+    qrPinInput.value = "";
+    qrPinError.textContent = "";
+    qrPinError.hidden = true;
+    qrPinInput.focus();
+  }
+
+  function triggerShake(el) {
+    el.classList.remove("is-shaking");
+    void el.offsetWidth;
+    el.classList.add("is-shaking");
+  }
 
   function showToast(msg) {
     toastEl.textContent = msg;
@@ -304,6 +367,30 @@
     window.print();
   });
 
+  lockQrBtn.addEventListener("click", function () {
+    setQrUnlocked(false);
+    showLockedState();
+    showToast("🔒 QR Generator locked.");
+  });
+
+  qrPinForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (hashPin(qrPinInput.value) === EXPECTED_PIN_HASH) {
+      setQrUnlocked(true);
+      showUnlockedState();
+    } else {
+      qrPinError.textContent = "Incorrect PIN. Please try again.";
+      qrPinError.hidden = false;
+      qrPinInput.value = "";
+      qrPinInput.focus();
+      triggerShake(qrLockCard);
+    }
+  });
+
   initDefaults();
-  updatePreview();
+  if (isQrUnlocked()) {
+    showUnlockedState();
+  } else {
+    showLockedState();
+  }
 })();

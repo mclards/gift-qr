@@ -73,6 +73,10 @@ a {
   color: inherit;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -821,6 +825,98 @@ a {
   border-color: var(--violet);
 }
 
+.qr-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.lock-btn {
+  cursor: pointer;
+  color: var(--ink);
+}
+
+/* PIN Modal & Lock Screen */
+.pin-dialog {
+  width: min(400px, 100%);
+  text-align: center;
+}
+
+.pin-modal-body {
+  padding: 2rem 1.5rem 1.65rem;
+}
+
+.pin-lock-wrap {
+  padding: 2rem 0 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.pin-lock-card {
+  width: min(420px, 100%);
+  text-align: center;
+}
+
+.pin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--violet-soft);
+  color: var(--violet);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+
+.pin-input {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  padding: 0.75rem 1rem;
+}
+
+.pin-error {
+  margin: 0.65rem 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--pink);
+}
+
+.pin-actions {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 1.1rem;
+}
+
+.pin-actions .btn {
+  flex: 1;
+}
+
+@keyframes pinShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+.is-shaking {
+  animation: pinShake 0.32s ease;
+}
+
 .qr-workspace {
   padding: 1rem 0 3.5rem;
   display: grid;
@@ -1062,7 +1158,8 @@ a {
   .gift-card,
   .btn,
   .pick-bar,
-  .modal-dialog {
+  .modal-dialog,
+  .is-shaking {
     transition: none;
     animation: none;
   }
