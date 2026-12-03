@@ -275,103 +275,6 @@ a {
 }
 
 /* =========================================================
-   FILTER BAR
-   ========================================================= */
-.filter-section {
-  padding: 0.5rem 0 1.25rem;
-}
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(10px);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 0.85rem 1rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.category-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.filter-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.48rem 0.9rem;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--border-strong);
-  background: #ffffff;
-  color: var(--ink-muted);
-  font-size: 0.86rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.filter-pill:hover {
-  transform: translateY(-1px);
-  border-color: var(--violet);
-  color: var(--ink);
-}
-
-.filter-pill.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #ffffff;
-}
-
-.filter-pill .pill-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  border-radius: var(--radius-pill);
-  background: rgba(30, 27, 46, 0.08);
-  font-size: 0.74rem;
-}
-
-.filter-pill.is-active .pill-count {
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-}
-
-.top-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.5rem 0.95rem;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid #ffd269;
-  background: var(--amber-soft);
-  color: #6b4700;
-  font-size: 0.86rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-}
-
-.top-toggle:hover {
-  transform: translateY(-1px);
-}
-
-.top-toggle.is-active {
-  background: linear-gradient(90deg, var(--pink), #ff7a45);
-  border-color: transparent;
-  color: #ffffff;
-  box-shadow: 0 6px 14px rgba(255, 77, 121, 0.28);
-}
-
-/* =========================================================
    WISHLIST GRID & CARDS
    ========================================================= */
 .wishlist-section {
@@ -1158,7 +1061,6 @@ a {
   }
   .gift-card,
   .btn,
-  .filter-pill,
   .pick-bar,
   .modal-dialog {
     transition: none;

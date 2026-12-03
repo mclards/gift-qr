@@ -13,8 +13,6 @@
   const items = Array.isArray(config.items) ? config.items : [];
 
   const state = {
-    category: "All",
-    topOnly: false,
     picks: loadPicks(),
     activeModalId: null
   };
@@ -24,8 +22,6 @@
   const heroTitle = document.getElementById("hero-title");
   const heroGreeting = document.getElementById("hero-greeting");
   const heroMeta = document.getElementById("hero-meta");
-  const categoryPillsEl = document.getElementById("category-pills");
-  const topToggleBtn = document.getElementById("top-toggle");
   const wishlistGrid = document.getElementById("wishlist-grid");
   const footerText = document.getElementById("footer-text");
   const pickBar = document.getElementById("pick-bar");
@@ -141,44 +137,6 @@
     }
   }
 
-  function renderCategoryPills() {
-    const counts = new Map();
-    items.forEach(function (item) {
-      const cat = (item.category || "Other").trim();
-      counts.set(cat, (counts.get(cat) || 0) + 1);
-    });
-
-    const categories = ["All"].concat(Array.from(counts.keys()));
-    if (!categories.includes(state.category)) {
-      state.category = "All";
-    }
-
-    categoryPillsEl.textContent = "";
-    categories.forEach(function (cat) {
-      const btn = createEl("button", "filter-pill");
-      btn.type = "button";
-      btn.setAttribute("role", "tab");
-      const isActive = state.category === cat;
-      btn.setAttribute("aria-selected", String(isActive));
-      if (isActive) btn.classList.add("is-active");
-
-      const labelSpan = createEl("span", "", cat);
-      const countVal = cat === "All" ? items.length : counts.get(cat) || 0;
-      const countSpan = createEl("span", "pill-count", String(countVal));
-
-      btn.appendChild(labelSpan);
-      btn.appendChild(countSpan);
-
-      btn.addEventListener("click", function () {
-        state.category = cat;
-        renderCategoryPills();
-        renderGrid();
-      });
-
-      categoryPillsEl.appendChild(btn);
-    });
-  }
-
   function buildMediaContent(container, item) {
     container.textContent = "";
     container.className = container.id === "modal-media" ? "modal-media" : "card-media";
@@ -208,15 +166,6 @@
     container.appendChild(badge);
   }
 
-  function getFilteredItems() {
-    return items.filter(function (item) {
-      const cat = (item.category || "Other").trim();
-      if (state.category !== "All" && cat !== state.category) return false;
-      if (state.topOnly && item.priority !== "top") return false;
-      return true;
-    });
-  }
-
   function renderGrid() {
     wishlistGrid.textContent = "";
 
@@ -234,18 +183,7 @@
       return;
     }
 
-    const filtered = getFilteredItems();
-    if (filtered.length === 0) {
-      const empty = createEl("div", "empty-state");
-      empty.appendChild(createEl("div", "empty-state-emoji", "🔍"));
-      empty.appendChild(
-        createEl("p", "", "No gifts match this filter. Try switching category or turning off Top Picks Only!")
-      );
-      wishlistGrid.appendChild(empty);
-      return;
-    }
-
-    filtered.forEach(function (item) {
+    items.forEach(function (item) {
       const isPicked = state.picks.has(item.id);
       const card = createEl("article", "gift-card" + (isPicked ? " is-picked" : ""));
 
@@ -524,13 +462,6 @@
   }
 
   // Event listeners
-  topToggleBtn.addEventListener("click", function () {
-    state.topOnly = !state.topOnly;
-    topToggleBtn.classList.toggle("is-active", state.topOnly);
-    topToggleBtn.setAttribute("aria-pressed", String(state.topOnly));
-    renderGrid();
-  });
-
   copyPicksBtn.addEventListener("click", copyPickedDetails);
 
   clearPicksBtn.addEventListener("click", function () {
@@ -556,7 +487,6 @@
 
   // Initial render
   renderHeader();
-  renderCategoryPills();
   renderGrid();
   renderPickBar();
 })();
